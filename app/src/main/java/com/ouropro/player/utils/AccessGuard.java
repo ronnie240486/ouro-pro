@@ -96,6 +96,13 @@ public final class AccessGuard {
             // estava bloqueado e o painel liberou de novo: grava os dados novos.
             prefs.setSharedPreferenceAppInfo(fresh);
             Utils.saveToFile(fresh);
+        } else if (registered && cached != null && fresh.getExpiredDate() != null
+                && !fresh.getExpiredDate().equals(cached.getExpiredDate())) {
+            // data de vencimento mudou no painel (renovação/ajuste): atualiza só a data
+            // guardada, sem mexer nas listas nem na posição da playlist.
+            cached.setExpiredDate(fresh.getExpiredDate());
+            prefs.setSharedPreferenceAppInfo(cached);
+            Utils.saveToFile(cached);
         }
     }
 
